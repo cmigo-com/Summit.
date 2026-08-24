@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summit Trails and Adventure Tours | Explore East Africa</title>
+  <style>
+    :root {
+      --primary-green: #1A4D2E;
+      --primary-dark-green: #0F331D;
+      --accent-green: #22C55E;
+      --accent-gold: #D48818;
+      --accent-gold-hover: #B87310;
+      --light-bg: #F8FAFC;
+      --card-bg: #FFFFFF;
+      --text-dark: #1E293B;
+      --text-muted: #64748B;
+      --border-color: #E2E8F0;
+      --success-bg: #DCFCE7;
+      --success-text: #166534;
+      --star-gold: #F59E0B;
+      --danger-bg: #FEE2E2;
+      --danger-text: #991B1B;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--light-bg); color: var(--text-dark); line-height: 1.6; }
+
+    /* Top Bar */
+    .top-bar { background: var(--primary-dark-green); color: #fff; padding: 8px 5%; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .top-bar a { color: #fff; text-decoration: none; margin-left: 12px; }
+
+    /* Navbar Header */
+    .navbar { background: #fff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
+    .logo { font-size: 20px; font-weight: 800; color: var(--primary-green); cursor: pointer; display: flex; flex-direction: column; text-transform: uppercase; line-height: 1.1; }
+    .logo span { font-size: 9px; color: var(--accent-gold); letter-spacing: 2px; font-weight: 700; margin-top: 2px; }
+
+    .nav-wrapper { display: flex; align-items: center; gap: 25px; }
+    .nav-links { display: flex; gap: 18px; list-style: none; align-items: center; }
+    .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; padding: 6px 10px; border-radius: 4px; }
+    .nav-links a:hover, .nav-links a.active { color: var(--primary-green); background: rgba(26, 77, 46, 0.08); }
+    
+    .nav-actions { display: flex; gap: 10px; align-items: center; border-left: 2px solid var(--border-color); padding-left: 15px; }
+    .mobile-toggle { display: none; background: var(--primary-green); color: #fff; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+
+    .btn { padding: 10px 22px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; border: none; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.2s; }
+    .btn-green { background: var(--primary-green); color: #fff; }
+    .btn-green:hover { background: var(--primary-dark-green); }
+    .btn-gold { background: var(--accent-gold); color: #fff; }
+    .btn-gold:hover { background: var(--accent-gold-hover); }
+    .btn-white { background: #FFFFFF; color: var(--primary-green); font-weight: 700; }
+    .btn-white:hover { background: #F1F5F9; }
+    .btn-danger { background: #DC2626; color: #fff; }
+    .btn-danger:hover { background: #991B1B; }
+    .btn-outline { border: 1.5px solid var(--primary-green); color: var(--primary-green); background: transparent; }
+    .btn-outline:hover { background: var(--primary-green); color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+
+    @media (max-width: 980px) {
+      .mobile-toggle { display: block; }
+      .nav-wrapper { position: absolute; top: 100%; left: 0; right: 0; background: #fff; flex-direction: column; padding: 20px; box-shadow: 0 10px 15px rgba(0,0,0,0.1); display: none; gap: 15px; }
+      .nav-wrapper.show { display: flex; }
+      .nav-links { flex-direction: column; width: 100%; text-align: center; gap: 10px; }
+      .nav-actions { border-left: none; border-top: 1px solid var(--border-color); padding-left: 0; padding-top: 15px; width: 100%; justify-content: center; }
+    }
+
+    /* Page Views */
+    .page-view { display: none; padding-bottom: 60px; }
+    .page-view.active { display: block; }
+
+    /* Hero Section (Matching Screenshot 1) */
+    .hero {
+      background: linear-gradient(rgba(15, 51, 29, 0.55), rgba(0, 0, 0, 0.7)), 
+                  url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      min-height: 85vh; color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 0 8%;
+    }
+    .hero-subtag { color: var(--accent-gold); font-weight: 800; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px; }
+    .hero h1 { font-size: 46px; font-weight: 800; max-width: 780px; line-height: 1.15; margin-bottom: 20px; font-family: 'Georgia', serif; }
+    .hero p { font-size: 16px; max-width: 680px; margin-bottom: 30px; opacity: 0.92; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 15px; flex-wrap: wrap; }
+
+    /* Section Styling */
+    .section { padding: 70px 6%; }
+    .section-title { text-align: center; margin-bottom: 45px; }
+    .section-title .sub-heading { color: var(--accent-gold); font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+    .section-title h2 { font-size: 34px; color: var(--primary-green); font-weight: 800; font-family: 'Georgia', serif; line-height: 1.2; margin-bottom: 12px; }
+    .section-title p { color: var(--text-muted); font-size: 15px; max-width: 680px; margin: 0 auto; }
+
+    /* Screenshot 1: About Section on Home */
+    .home-about-wrapper { max-width: 850px; margin: 0 auto; text-align: center; }
+    .home-about-img { width: 100%; max-height: 420px; object-fit: cover; border-radius: 16px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); margin-bottom: 35px; }
+    .home-about-text p { font-size: 15px; color: var(--text-muted); line-height: 1.8; margin-bottom: 25px; }
+
+    /* Screenshot 2: Why Choose Us Section */
+    .why-us-section { background-color: #FAFBF9; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; max-width: 1100px; margin: 0 auto; }
+    .feature-card { background: #fff; padding: 35px 25px; border-radius: 16px; text-align: center; border: 1px solid var(--border-color); box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: transform 0.2s; }
+    .feature-card:hover { transform: translateY(-5px); }
+    .feature-icon-circle { width: 64px; height: 64px; background: rgba(34, 197, 94, 0.12); color: var(--primary-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 26px; }
+    .feature-card h3 { font-size: 18px; color: var(--primary-green); font-weight: 700; margin-bottom: 10px; }
+    .feature-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.6; }
+
+    /* Screenshot 3: Achievements Section */
+    .achievements-section { background: var(--primary-dark-green); color: #fff; padding: 75px 6%; text-align: center; }
+    .achievements-section .sub-heading { color: var(--accent-gold); font-size: 13px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+    .achievements-section h2 { font-size: 34px; color: #fff; font-weight: 800; font-family: 'Georgia', serif; margin-bottom: 12px; }
+    .achievements-section p.sub-desc { color: rgba(255,255,255,0.8); font-size: 15px; max-width: 650px; margin: 0 auto 45px; }
+    
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; max-width: 1050px; margin: 0 auto; }
+    .stat-card { border-radius: 12px; padding: 35px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .stat-card.gold-card { background: var(--accent-gold); color: #fff; }
+    .stat-card.dark-card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; }
+    .stat-number { font-size: 42px; font-weight: 800; margin-bottom: 5px; line-height: 1; }
+    .stat-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.9; }
+
+    /* Search Bar with Rounded Inputs (Matching Screenshots 2, 3, 4) */
+    .search-bar-wrap { max-width: 580px; margin: 0 auto 35px; display: flex; gap: 10px; background: #fff; padding: 6px 8px 6px 20px; border-radius: 50px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+    .search-bar-wrap input { flex-grow: 1; border: none; outline: none; font-size: 14px; background: transparent; }
+    .search-bar-wrap button { border-radius: 40px; padding: 10px 24px; }
+
+    /* Filter Pills (Matching Screenshot 4) */
+    .filter-pills { display: flex; justify-content: center; gap: 10px; margin-bottom: 35px; flex-wrap: wrap; }
+    .pill { padding: 8px 20px; border-radius: 30px; font-size: 13px; font-weight: 700; cursor: pointer; border: 1px solid var(--border-color); background: #fff; color: var(--text-dark); transition: 0.2s; }
+    .pill.active, .pill:hover { background: var(--accent-gold); color: #fff; border-color: var(--accent-gold); }
+
+    /* Grid & Cards (Matching Screenshots 3 & 4) */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
+    .card { background: var(--card-bg); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); box-shadow: 0 4px 20px rgba(0,0,0,0.04); display: flex; flex-direction: column; transition: transform 0.2s; }
+    .card:hover { transform: translateY(-4px); }
+    .card img { width: 100%; height: 220px; object-fit: cover; }
+    .card-body { padding: 22px; flex-grow: 1; display: flex; flex-direction: column; }
+    .card-tag { display: inline-block; background: var(--accent-gold); color: #fff; font-size: 11px; font-weight: 800; padding: 3px 12px; border-radius: 20px; width: fit-content; margin-bottom: 10px; text-transform: capitalize; }
+    .card-location { font-size: 12px; color: var(--accent-gold); font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 4px; }
+    .card-title { font-size: 20px; color: var(--primary-green); font-weight: 800; font-family: 'Georgia', serif; margin-bottom: 10px; line-height: 1.25; }
+    .card-desc { font-size: 13.5px; color: var(--text-muted); margin-bottom: 18px; line-height: 1.6; }
+    
+    /* Price Breakdown inside Cards */
+    .price-box { background: #F8FAFC; padding: 12px; border-radius: 10px; margin-top: auto; margin-bottom: 16px; border: 1px solid var(--border-color); }
+    .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: center; }
+    .price-item { background: #fff; padding: 6px; border-radius: 6px; border: 1px solid #E2E8F0; }
+    .price-item span { display: block; font-size: 10px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+    .price-item strong { font-size: 14px; color: var(--primary-green); font-weight: 800; }
+
+    /* FAQs Accordion Styles */
+    .faq-container { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+    .faq-item { background: #fff; border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+    .faq-question { padding: 20px; background: #fff; font-weight: 700; font-size: 16px; color: var(--primary-dark-green); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
+    .faq-question:hover { background: #F8FAFC; }
+    .faq-icon { font-size: 18px; color: var(--accent-gold); transition: transform 0.3s ease; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer { display: none; padding: 0 20px 20px; color: var(--text-muted); font-size: 14px; line-height: 1.7; border-top: 1px solid transparent; }
+    .faq-item.open .faq-answer { display: block; border-top-color: #F1F5F9; padding-top: 15px; }
+
+    /* Dashboard Layouts */
+    .dashboard-layout { display: grid; grid-template-columns: 240px 1fr; gap: 30px; padding: 40px 6%; }
+    @media (max-width: 768px) { .dashboard-layout { grid-template-columns: 1fr; } }
+    .dash-sidebar { background: #fff; border-radius: 12px; border: 1px solid var(--border-color); padding: 20px; height: fit-content; }
+    .dash-menu { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .dash-menu li a { display: block; padding: 10px 15px; border-radius: 6px; text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 14px; cursor: pointer; }
+    .dash-menu li a.active, .dash-menu li a:hover { background: var(--primary-green); color: #fff; }
+    
+    .dash-content { background: #fff; border-radius: 12px; border: 1px solid var(--border-color); padding: 30px; overflow-x: auto; }
+    .admin-tab-content { display: none; }
+    .admin-tab-content.active { display: block; }
+
+    .table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 14px; }
+    .table th, .table td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--border-color); }
+    .table th { background: #F1F5F9; color: var(--primary-green); font-weight: 700; }
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; display: inline-block; }
+    .badge-pending { background: #FEF3C7; color: #92400E; }
+    .badge-confirmed { background: var(--success-bg); color: var(--success-text); }
+    .badge-refunded { background: var(--danger-bg); color: var(--danger-text); }
+
+    /* Modals */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
+    .modal.active { display: flex; }
+    .modal-box { background: #fff; border-radius: 14px; max-width: 600px; width: 100%; padding: 30px; position: relative; max-height: 90vh; overflow-y: auto; }
+    .close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; border: none; background: none; }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; color: var(--primary-green); }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 14px; }
+    
+    .file-upload-box { border: 2px dashed var(--border-color); padding: 15px; border-radius: 8px; text-align: center; background: #F8FAFC; margin-bottom: 10px; cursor: pointer; }
+    .file-upload-box input[type="file"] { display: none; }
+    .file-upload-label { font-size: 13px; font-weight: bold; color: var(--primary-green); cursor: pointer; }
+
+    .email-container { background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 8px; padding: 25px; font-family: Arial, sans-serif; font-size: 14px; color: #334155; margin-top: 15px; }
+    .email-header { border-bottom: 2px solid var(--primary-green); padding-bottom: 12px; margin-bottom: 15px; }
+    .email-header h3 { color: var(--primary-green); font-size: 18px; margin-bottom: 4px; }
+    .email-table { width: 100%; border-collapse: collapse; margin: 15px 0; background: #fff; }
+    .email-table td { padding: 10px; border: 1px solid #E2E8F0; font-size: 13px; }
+
+    /* Footer */
+    footer { background: var(--primary-dark-green); color: #fff; padding: 50px 6% 20px; font-size: 14px; margin-top: 60px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-bottom: 30px; }
+    .footer-column h4 { color: var(--accent-gold); font-size: 16px; margin-bottom: 15px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a { color: rgba(255,255,255,0.85); text-decoration: none; transition: 0.2s; cursor: pointer; }
+    .footer-links a:hover { color: var(--accent-gold); padding-left: 4px; }
+    .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 13px; opacity: 0.7; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Info Bar -->
+  <div class="top-bar">
+    <div>📞 <a href="tel:0712345678">0712345678</a> &nbsp;|&nbsp; ✉️ <a href="mailto:michael.adventures@gmail.com">michael.adventures@gmail.com</a></div>
+    <div><span>📍 Nairobi County, Kenya</span></div>
+  </div>
+
+  <!-- Navbar Header -->
+  <nav class="navbar">
+    <div class="logo" onclick="showPage('home')">
+      SUMMIT TRAILS
+      <span>AND ADVENTURE TOURS</span>
+    </div>
+
+    <button class="mobile-toggle" onclick="toggleMobileMenu()">☰ Menu Options</button>
+
+    <div class="nav-wrapper" id="nav-wrapper">
+      <ul class="nav-links">
+        <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+        <li><a onclick="showPage('gallery')" id="nav-gallery">Gallery</a></li>
+        <li><a onclick="showPage('destinations')" id="nav-destinations">Adventure</a></li>
+        <li><a onclick="showPage('packages')" id="nav-packages">Safari Packages</a></li>
+        <li><a onclick="showPage('faqs')" id="nav-faqs">FAQs</a></li>
+        <li><a onclick="showPage('client-dash')" id="nav-bookings">Bookings</a></li>
+        <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline" onclick="openModal('modal-auth')">Login</button>
+        <button class="btn btn-gold" onclick="showPage('admin-dash')">Admin</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE VIEW (Structured exact match to screenshots) -->
+  <div id="page-home" class="page-view active">
+    
+    <!-- SECTION 1: HERO (Screenshot 1) -->
+    <section class="hero">
+      <div class="hero-subtag">EXPLORE. DISCOVER. EXPERIENCE.</div>
+      <h1>Discover Kenya's Most Unforgettable Safari Adventures</h1>
+      <p>Experience breathtaking wildlife safaris, mountain hiking, beach holidays, cultural tours, camping adventures, and tailor-made travel packages across Kenya and East Africa. Let Summit Trails and Adventure Tours create memories that last a lifetime.</p>
+      <div class="hero-btns">
+        <button class="btn btn-gold" onclick="scrollToSection('home-packages')">Explore Safaris</button>
+        <button class="btn btn-white" onclick="openModal('modal-booking')">Book Your Adventure</button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ABOUT US ON HOME PAGE (Screenshot 1) -->
+    <section class="section">
+      <div class="home-about-wrapper">
+        <img class="home-about-img" src="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1200&q=80" alt="Giraffe Sunset Safari">
+        <div class="section-title" style="margin-bottom: 20px;">
+          <div class="sub-heading">ABOUT SUMMIT TRAILS AND ADVENTURE TOURS</div>
+          <h2>Creating Unforgettable Safari Experiences Across Kenya and East Africa</h2>
+        </div>
+        <div class="home-about-text">
+          <p>Summit Trails and Adventure Tours is a trusted tour and travel company specializing in unforgettable wildlife safaris, mountain trekking, beach holidays, cultural tours, and tailor-made adventures across Kenya and East Africa. We are passionate about creating authentic travel experiences while delivering exceptional service, safety, and value to every traveler.</p>
+          <button class="btn btn-gold" onclick="showPage('about')">Learn More About Us</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: WHY CHOOSE US (Screenshot 2) -->
+    <section class="section why-us-section">
+      <div class="section-title">
+        <div class="sub-heading">WHY CHOOSE US</div>
+        <h2>Experience East Africa Like Never Before</h2>
+        <p>We create unforgettable safari experiences with expert guides, carefully selected destinations, comfortable accommodation, and exceptional customer service from booking to your final day.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-circle">
+            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </div>
+          <h3>Expert Safari Guides</h3>
+          <p>Our experienced local guides know the best wildlife locations and ensure every safari is memorable.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-circle">
+            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          </div>
+          <h3>Tailor-Made Adventures</h3>
+          <p>Every journey is customized to match your interests, budget and travel style.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-circle">
+            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3>Safe & Reliable</h3>
+          <p>Your comfort and safety are our highest priorities throughout your adventure.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-circle">
+            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          </div>
+          <h3>24/7 Customer Support</h3>
+          <p>Our team is always available to assist you before, during and after your safari.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ACHIEVEMENTS BANNER (Screenshot 3) -->
+    <section class="achievements-section">
+      <div class="sub-heading">OUR ACHIEVEMENTS</div>
+      <h2>Trusted by Travelers Across East Africa</h2>
+      <p class="sub-desc">We are proud of the unforgettable experiences we have created for our clients over the years.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card gold-card">
+          <div class="stat-number">4+</div>
+          <div class="stat-label">Destinations</div>
+        </div>
+        <div class="stat-card dark-card">
+          <div class="stat-number">6+</div>
+          <div class="stat-label">Safari Packages</div>
+        </div>
+        <div class="stat-card dark-card">
+          <div class="stat-number">400+</div>
+          <div class="stat-label">Happy Travelers</div>
+        </div>
+        <div class="stat-card dark-card">
+          <div class="stat-number">20+</div>
+          <div class="stat-label">Years of Experience</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: OUR DESTINATIONS (Screenshot 2 & 3) -->
+    <section class="section" id="home-destinations">
+      <div class="section-title">
+        <div class="sub-heading">EXPLORE KENYA</div>
+        <h2>Our Destinations</h2>
+        <p>Discover Kenya's most breathtaking destinations.</p>
+      </div>
+
+      <div class="search-bar-wrap">
+        <input type="text" id="home-dest-search" placeholder="Search destination..." onkeyup="filterHomeDestinations()">
+        <button class="btn btn-green" onclick="filterHomeDestinations()">Search</button>
+      </div>
+
+      <div class="grid" id="home-destinations-grid"></div>
+    </section>
+
+    <!-- SECTION 6: SAFARI PACKAGES (Screenshot 3) -->
+    <section class="section" id="home-packages" style="background:#FAFBF9;">
+      <div class="section-title">
+        <div class="sub-heading">EXPLORE KENYA</div>
+        <h2>Safari Packages</h2>
+        <p>Discover our carefully crafted safari adventures across Kenya and East Africa.</p>
+      </div>
+
+      <div class="search-bar-wrap">
+        <input type="text" id="home-pkg-search" placeholder="Search safari packages..." onkeyup="filterHomePackages()">
+        <button class="btn btn-green" onclick="filterHomePackages()">Search</button>
+      </div>
+
+      <div class="grid" id="home-packages-grid"></div>
+    </section>
+
+    <!-- SECTION 7: MOMENTS FROM SUMMIT TRAILS / GALLERY (Screenshot 4) -->
+    <section class="section" id="home-gallery">
+      <div class="section-title">
+        <div class="sub-heading">GALLERY</div>
+        <h2>Moments From Summit Trails</h2>
+        <p>Explore unforgettable wildlife encounters, mountain adventures, beach holidays and memorable experiences across Kenya.</p>
+      </div>
+
+      <div class="search-bar-wrap">
+        <input type="text" id="home-gallery-search" placeholder="Search gallery..." onkeyup="filterHomeGallery()">
+        <button class="btn btn-green" onclick="filterHomeGallery()">Search</button>
+      </div>
+
+      <div class="filter-pills">
+        <button class="pill active" onclick="filterGalleryCategory('All', this)">All</button>
+        <button class="pill" onclick="filterGalleryCategory('company', this)">company</button>
+        <button class="pill" onclick="filterGalleryCategory('Wildlife', this)">Wildlife</button>
+      </div>
+
+      <div class="grid" id="home-gallery-grid"></div>
+    </section>
+
+    <!-- SECTION 8: FAQS SECTION (Accordion) -->
+    <section class="section" style="background:#FAFBF9;">
+      <div class="section-title">
+        <div class="sub-heading">NEED ANSWERS?</div>
+        <h2>Frequently Asked Questions</h2>
+        <p>Find answers to common questions about safari bookings, rates, and policies.</p>
+      </div>
+
+      <div class="faq-container">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>How do adult and child ticket rates work?</span>
+            <span class="faq-icon">✚</span>
+          </div>
+          <div class="faq-answer">
+            Children aged 3 to 12 years qualify for our discounted child rate listed under each package. Children under 3 years travel free of charge, while those aged 13 and above are billed under standard adult pricing.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>What payment methods do you accept?</span>
+            <span class="faq-icon">✚</span>
+          </div>
+          <div class="faq-answer">
+            We accept Safaricom M-Pesa (STK Push & Paybill), direct bank transfers, and major credit or debit cards. All bookings are processed securely in Kenya Shillings (KES).
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>What is your cancellation and refund process?</span>
+            <span class="faq-icon">✚</span>
+          </div>
+          <div class="faq-answer">
+            Bookings cancelled at least 48 hours prior to departure receive a full refund. Cancellations initiated through your account or by our administrative team trigger an instant refund process directly back to your original payment channel.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>What should I wear or pack for day hikes like Elephant Hill?</span>
+            <span class="faq-icon">✚</span>
+          </div>
+          <div class="faq-answer">
+            We recommend sturdy hiking boots, breathable warm layers, rain gear, at least 2 litres of water, high-energy snacks, and sun protection. Detailed packing lists are provided upon booking confirmation.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>Are park fees included in the package prices?</span>
+            <span class="faq-icon">✚</span>
+          </div>
+          <div class="faq-answer">
+            Yes, all park entry fees, guide services, and emergency mountain rescue fees are fully covered under our listed package totals unless explicitly stated otherwise.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ABOUT US SEPARATE PAGE VIEW -->
+  <div id="page-about" class="page-view">
+    <section class="section">
+      <div class="section-title">
+        <div class="sub-heading">About Summit Trails and Adventure Tours</div>
+        <h2>Creating Unforgettable Safari Experiences</h2>
+      </div>
+      <div style="max-width:850px; margin:0 auto; line-height:1.8; color:var(--text-dark); background:#fff; padding:35px; border-radius:12px; border:1px solid var(--border-color);">
+        <p style="margin-bottom:15px;">Summit Trails and Adventure Tours is a premier tour operator based in Kenya. We specialize in authentic wildlife safaris, mountain climbing, beach holidays, and family camping experiences across Kenya and East Africa.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- DESTINATIONS SEPARATE PAGE VIEW -->
+  <div id="page-destinations" class="page-view">
+    <section class="section">
+      <div class="section-title">
+        <div class="sub-heading">Explore Kenya</div>
+        <h2>Prominent Adventure Destinations</h2>
+      </div>
+      <div class="search-bar-wrap">
+        <input type="text" id="dest-search" placeholder="Search destination..." onkeyup="filterDestinations()">
+        <button class="btn btn-green">Search</button>
+      </div>
+      <div class="grid" id="destinations-grid"></div>
+    </section>
+  </div>
+
+  <!-- SAFARI PACKAGES SEPARATE PAGE VIEW -->
+  <div id="page-packages" class="page-view">
+    <section class="section">
+      <div class="section-title">
+        <div class="sub-heading">Safari Packages</div>
+        <h2>Tailor-Made Safari Adventures (Adult & Kids Rates)</h2>
+      </div>
+      <div class="search-bar-wrap">
+        <input type="text" id="pkg-search" placeholder="Search safari packages..." onkeyup="filterPackages()">
+        <button class="btn btn-green">Search</button>
+      </div>
+      <div class="grid" id="packages-grid"></div>
+    </section>
+  </div>
+
+  <!-- GALLERY SEPARATE PAGE VIEW -->
+  <div id="page-gallery" class="page-view">
+    <section class="section">
+      <div class="section-title">
+        <div class="sub-heading">Gallery</div>
+        <h2>Moments From Summit Trails</h2>
+      </div>
+      <div class="grid" id="gallery-grid"></div>
+    </section>
+  </div>
+
+  <!-- FAQS SEPARATE PAGE VIEW -->
+  <div id="page-faqs" class="page-view">
+    <section class="section">
+      <div class="section-title">
+        <div class="sub-heading">Need Answers?</div>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-container">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>How do adult and child ticket rates work?</span>
+            <span class="faq-icon">✚</span>
+          </div>
+          <div class="faq-answer">
+            Children aged 3 to 12 years qualify for our discounted child rate listed under each package. Children under 3 years travel free of charge, while those aged 13 and above are billed under standard adult pricing.
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>What payment methods do you accept?</span>
+            <span class="faq-icon">✚</span>
+          </div>
+          <div class="faq-answer">
+            We accept Safaricom M-Pesa (STK Push & Paybill), direct bank transfers, and major credit or debit cards. All bookings are processed securely in Kenya Shillings (KES).
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-question">
+            <span>What is your cancellation and refund process?</span>
+            <span class="faq-icon">✚</span>
+          </div>
+          <div class="faq-answer">
+            Bookings cancelled at least 48 hours prior to departure receive a full refund. Cancellations initiated through your account or by our administrative team trigger an instant refund process directly back to your original payment channel.
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONTACT PAGE VIEW -->
+  <div id="page-contact" class="page-view">
+    <section class="section">
+      <div class="section-title">
+        <div class="sub-heading">Contact Us</div>
+        <h2>Get In Touch</h2>
+      </div>
+      <div style="max-width:600px; margin:0 auto; background:#fff; padding:30px; border-radius:12px; border:1px solid var(--border-color);">
+        <form onsubmit="alert('Thank you! Message sent.'); return false;">
+          <div class="form-group"><label>Full Name</label><input type="text" required value="Brian Wanjohi Wangare"></div>
+          <div class="form-group"><label>Email Address</label><input type="email" required value="michael.adventures@gmail.com"></div>
+          <div class="form-group"><label>Message</label><textarea rows="4" required></textarea></div>
+          <button type="submit" class="btn btn-green" style="width:100%; justify-content:center;">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- CLIENT BOOKINGS DASHBOARD -->
+  <div id="page-client-dash" class="page-view">
+    <div class="dashboard-layout">
+      <div class="dash-sidebar">
+        <h3 style="color:var(--primary-green); margin-bottom:15px;">Bookings Account</h3>
+        <ul class="dash-menu">
+          <li><a class="active">My Safaris & Bookings</a></li>
+          <li><a onclick="openModal('modal-booking')">New Booking</a></li>
+          <li><a onclick="showPage('home')">Log Out</a></li>
+        </ul>
+      </div>
+      <div class="dash-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+          <div>
+            <h2 style="color:var(--primary-green);">Welcome Back, Brian</h2>
+            <p style="color:var(--text-muted); font-size:14px;">Your adventure bookings and payment status.</p>
+          </div>
+          <button class="btn btn-green" onclick="openModal('modal-booking')">+ Book New Safari</button>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Booking No.</th>
+              <th>Safari</th>
+              <th>Date</th>
+              <th>Travellers</th>
+              <th>Total (KES)</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="client-bookings-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD -->
+  <div id="page-admin-dash" class="page-view">
+    <div class="dashboard-layout">
+      <div class="dash-sidebar">
+        <h3 style="color:var(--primary-green); margin-bottom:15px;">Admin Dashboard</h3>
+        <ul class="dash-menu">
+          <li><a onclick="switchAdminTab('bookings', this)" class="active">All Bookings & Refunds</a></li>
+          <li><a onclick="switchAdminTab('packages-mgr', this)">Manage Packages & Prices</a></li>
+          <li><a onclick="switchAdminTab('gallery-mgr', this)">Manage Gallery Photos</a></li>
+          <li><a onclick="showPage('home')">Exit Admin</a></li>
+        </ul>
+      </div>
+
+      <div class="dash-content">
+        <div id="admin-tab-bookings" class="admin-tab-content active">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <div>
+              <h2 style="color:var(--primary-green);">Booking & Refund Management</h2>
+              <p style="color:var(--text-muted); font-size:14px;">Review client reservations, cancel bookings, and process customer refunds.</p>
+            </div>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Customer</th>
+                <th>Safari</th>
+                <th>Date</th>
+                <th>Adults / Kids</th>
+                <th>Total (KES)</th>
+                <th>Status</th>
+                <th>Admin Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-bookings-table"></tbody>
+          </table>
+        </div>
+
+        <div id="admin-tab-packages-mgr" class="admin-tab-content">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <div>
+              <h2 style="color:var(--primary-green);">Safari Packages & Prices</h2>
+              <p style="color:var(--text-muted); font-size:14px;">Set separate Adult/Kid KES prices & upload package photos directly.</p>
+            </div>
+            <button class="btn btn-gold" onclick="openPackageEditor()">+ Add Package</button>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Title</th>
+                <th>Adult Price</th>
+                <th>Kids Price</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-packages-table"></tbody>
+          </table>
+        </div>
+
+        <div id="admin-tab-gallery-mgr" class="admin-tab-content">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+            <div>
+              <h2 style="color:var(--primary-green);">Gallery Photos</h2>
+              <p style="color:var(--text-muted); font-size:14px;">Upload new destination images directly from your phone gallery.</p>
+            </div>
+            <button class="btn btn-gold" onclick="openGalleryEditor()">+ Upload Photo</button>
+          </div>
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Photo</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="admin-gallery-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PACKAGE EDIT/ADD MODAL -->
+  <div class="modal" id="modal-pkg-edit">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal('modal-pkg-edit')">&times;</button>
+      <h3 style="color:var(--primary-green); margin-bottom:15px;" id="pkg-modal-title">Edit Safari Package</h3>
+      <form onsubmit="handleSavePackage(event)">
+        <input type="hidden" id="admin-pkg-id">
+        <div class="form-group">
+          <label>Package Title</label>
+          <input type="text" id="admin-pkg-title" required placeholder="e.g. Elephant Hill Hike">
+        </div>
+        <div class="form-group">
+          <label>Location / Region</label>
+          <input type="text" id="admin-pkg-location" required placeholder="e.g. Aberdares">
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+          <div class="form-group">
+            <label>Adult Price (KES)</label>
+            <input type="number" id="admin-pkg-adult-price" required min="0" placeholder="3500">
+          </div>
+          <div class="form-group">
+            <label>Kids Price (KES)</label>
+            <input type="number" id="admin-pkg-child-price" required min="0" placeholder="2800">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Choose Photo From Phone / File System</label>
+          <div class="file-upload-box" onclick="document.getElementById('admin-pkg-file-input').click()">
+            <span class="file-upload-label">📁 Click to select photo from phone gallery</span>
+            <input type="file" id="admin-pkg-file-input" accept="image/*" onchange="previewUploadFile(event, 'admin-pkg-img', 'pkg-preview-img')">
+          </div>
+          <img id="pkg-preview-img" style="max-height:100px; border-radius:6px; display:none; margin:10px auto 0;">
+          <input type="hidden" id="admin-pkg-img">
+        </div>
+
+        <div class="form-group">
+          <label>Short Description</label>
+          <textarea id="admin-pkg-desc" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-green" style="width:100%; justify-content:center;">Save Safari Package</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- GALLERY EDIT/ADD MODAL -->
+  <div class="modal" id="modal-gallery-edit">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal('modal-gallery-edit')">&times;</button>
+      <h3 style="color:var(--primary-green); margin-bottom:15px;" id="gallery-modal-title">Add Photo to Gallery</h3>
+      <form onsubmit="handleSaveGallery(event)">
+        <input type="hidden" id="admin-gallery-index">
+        <div class="form-group">
+          <label>Photo Title / Location</label>
+          <input type="text" id="admin-gallery-title" required placeholder="e.g. Tsavo West">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="admin-gallery-category" required>
+            <option value="Wildlife">Wildlife</option>
+            <option value="company">company</option>
+            <option value="Hiking">Hiking</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Upload Image from Phone Files</label>
+          <div class="file-upload-box" onclick="document.getElementById('admin-gallery-file-input').click()">
+            <span class="file-upload-label">📷 Select Image File</span>
+            <input type="file" id="admin-gallery-file-input" accept="image/*" onchange="previewUploadFile(event, 'admin-gallery-img', 'gallery-preview-img')">
+          </div>
+          <img id="gallery-preview-img" style="max-height:100px; border-radius:6px; display:none; margin:10px auto 0;">
+          <input type="hidden" id="admin-gallery-img">
+        </div>
+
+        <button type="submit" class="btn btn-green" style="width:100%; justify-content:center;">Upload Photo</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal" id="modal-booking">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal('modal-booking')">&times;</button>
+      <h3 style="color:var(--primary-green); margin-bottom:15px;">Book Safari Adventure</h3>
+      <form onsubmit="handleBookingSubmit(event)">
+        <div class="form-group">
+          <label>Select Safari Destination</label>
+          <select id="book-safari-id" required onchange="calculateBookingTotal()"></select>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+          <div class="form-group">
+            <label>Adults</label>
+            <input type="number" id="book-adults" min="1" value="1" required onchange="calculateBookingTotal()" onkeyup="calculateBookingTotal()">
+          </div>
+          <div class="form-group">
+            <label>Kids</label>
+            <input type="number" id="book-kids" min="0" value="0" required onchange="calculateBookingTotal()" onkeyup="calculateBookingTotal()">
+          </div>
+        </div>
+
+        <div style="background:#F1F5F9; border-left:4px solid var(--primary-green); padding:12px; border-radius:6px; margin-bottom:15px;">
+          <div style="font-size:12px; color:var(--text-muted); font-weight:bold;">Estimated Total (KES):</div>
+          <div id="book-calculated-total" style="font-size:22px; font-weight:800; color:var(--primary-green);">KES 0</div>
+        </div>
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="book-name" required value="Brian Wanjohi Wangare">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="book-phone" required value="0712345678">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="book-email" required value="michael.adventures@gmail.com">
+        </div>
+        <div class="form-group">
+          <label>Travel Date</label>
+          <input type="date" id="book-date" required value="2026-08-25">
+        </div>
+        <button type="submit" class="btn btn-green" style="width:100%; justify-content:center;">Confirm & Request Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- AUTH / LOGIN MODAL -->
+  <div class="modal" id="modal-auth">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal('modal-auth')">&times;</button>
+      <h3 style="color:var(--primary-green); margin-bottom:15px;">Account Login</h3>
+      <form onsubmit="closeModal('modal-auth'); showPage('client-dash'); return false;">
+        <div class="form-group"><label>Email Address</label><input type="email" required value="michael.adventures@gmail.com"></div>
+        <div class="form-group"><label>Password</label><input type="password" required value="••••••••"></div>
+        <button type="submit" class="btn btn-green" style="width:100%; justify-content:center;">Login to Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- EMAIL PREVIEW MODAL -->
+  <div class="modal" id="modal-email-preview">
+    <div class="modal-box" style="max-width:650px;">
+      <button class="close-btn" onclick="closeModal('modal-email-preview')">&times;</button>
+      <div id="email-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3 style="color:var(--accent-gold); margin-bottom:12px;">SUMMIT TRAILS</h3>
+        <p style="opacity:0.85; font-size:13px;">Unforgettable safaris, beach holidays, and mountain hikes across Kenya and East Africa.</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About Us</a></li>
+          <li><a onclick="showPage('destinations')">Adventures</a></li>
+          <li><a onclick="showPage('packages')">Safari Packages</a></li>
+          <li><a onclick="showPage('gallery')">Gallery</a></li>
+          <li><a onclick="showPage('faqs')">FAQs</a></li>
+          <li><a onclick="showPage('contact')">Contact Us</a></li>
+          <li><a onclick="showPage('client-dash')">Bookings</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Contact Info</h4>
+        <p>📞 0712345678</p>
+        <p>✉️ michael.adventures@gmail.com</p>
+        <p>📍 Nairobi County, Kenya</p>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Summit Trails and Adventure Tours. All Rights Reserved.</div>
+  </footer>
+
+  <!-- JAVASCRIPT APPLICATION LOGIC -->
+  <script>
+    let packagesData = [
+      { id: 1, title: 'Amboseli', location: 'Kajiado County, Kenya', adultPrice: 25000, childPrice: 23000, desc: 'Spectacular views of Mt Kilimanjaro and large herds of free-ranging African elephants.', img: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=600&q=80' },
+      { id: 2, title: 'Maasai Mara', location: 'Narok County, Kenya', adultPrice: 23000, childPrice: 21000, desc: 'Experience the world-famous Maasai Mara, home to the Big Five and Great Migration.', img: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=600&q=80' },
+      { id: 3, title: 'Elephant Hill Hike', location: 'Aberdares, Kenya', adultPrice: 3500, childPrice: 2800, desc: 'Challenging trek through Aberdare bamboo zones and moorland.', img: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80' },
+      { id: 4, title: 'Mt Longonot Hike', location: 'Mt Longonot, Kenya', adultPrice: 4500, childPrice: 3500, desc: 'Conquer the crater rim walk with spectacular Rift Valley views.', img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80' },
+      { id: 5, title: 'Diani Beach Adventure', location: 'Kwale County, Kenya', adultPrice: 13500, childPrice: 9500, desc: '3 Days 2 Nights coastal beach vacation, dolphin safari, and coral reefs.', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80' },
+      { id: 6, title: 'Tsavo West Safari', location: 'Taita-Taveta, Kenya', adultPrice: 26000, childPrice: 22000, desc: 'Explore Mzima Springs, lava flows, and diverse savannah wildlife.', img: 'https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    let destinationsData = [
+      { id: 1, title: 'Amboseli National Park', location: 'Kajiado County, Kenya', category: 'Amboseli', desc: 'Famous for huge elephant herds and breathtaking Mt Kilimanjaro backdrops.', img: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=600&q=80' },
+      { id: 2, title: 'Maasai Mara National Reserve', location: 'Narok County, Kenya', category: 'Maasai Mara', desc: 'World famous game drives, Big Five, and annual wildebeest migration.', img: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=600&q=80' },
+      { id: 3, title: 'Diani Beach Getaway', location: 'Coast, Kenya', category: 'Coast', desc: 'Pristine white sand beaches and tropical Indian Ocean waters.', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    let galleryItems = [
+      { id: 1, title: 'Tsavo West', location: 'Tsavo West National Park, Taita-Taveta County, Kenya', category: 'Wildlife', desc: 'Discover the rugged beauty of Tsavo West National Park, famous for its volcanic landscapes, Mzima Springs, lava flows, diverse wildlife, and breathtaking views of Mount Kilimanjaro.', img: 'https://images.unsplash.com/photo-1534177616072-ef7dc120449d?auto=format&fit=crop&w=600&q=80' },
+      { id: 2, title: 'Maasai Mara', location: 'Maasai Mara National Reserve, Narok County, Kenya', category: 'Wildlife', desc: 'Experience the world-famous Maasai Mara, home to the Big Five and the spectacular Great Wildebeest Migration. Enjoy thrilling game drives and luxury safari camps.', img: 'https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=600&q=80' },
+      { id: 3, title: 'Summit Trails Team', location: 'Namanga One Stop Border Post, Kenya', category: 'company', desc: 'Our experienced team of safari guides leading guests on an unforgettable cross-border excursion.', img: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    let userBookings = [
+      { id: 'STA-20260824-001', name: 'Brian Wanjohi Wangare', safari: 'Elephant Hill Hike', date: '2026-09-05', adults: 2, kids: 1, total: 'KES 9,800', status: 'Confirmed' }
+    ];
+
+    let currentGalleryCategoryFilter = 'All';
+
+    function toggleFaq(element) {
+      element.classList.toggle('open');
+    }
+
+    function toggleMobileMenu() {
+      const wrapper = document.getElementById('nav-wrapper');
+      if(wrapper) wrapper.classList.toggle('show');
+    }
+
+    function scrollToSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if(el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      
+      let targetId = `page-${pageId}`;
+      if(pageId === 'bookings') targetId = 'page-client-dash';
+      
+      const target = document.getElementById(targetId);
+      if(target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-links a').forEach(el => el.classList.remove('active'));
+      const navItem = document.getElementById(`nav-${pageId}`);
+      if(navItem) navItem.classList.add('active');
+
+      const wrapper = document.getElementById('nav-wrapper');
+      if(wrapper) wrapper.classList.remove('show');
+
+      window.scrollTo(0, 0);
+    }
+
+    function openModal(modalId, pkgId = null) {
+      const modal = document.getElementById(modalId);
+      if(modal) {
+        modal.classList.add('active');
+        if(pkgId && document.getElementById('book-safari-id')) {
+          document.getElementById('book-safari-id').value = pkgId;
+          calculateBookingTotal();
+        }
+      }
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if(modal) modal.classList.remove('active');
+    }
+
+    function switchAdminTab(tabName, linkEl) {
+      document.querySelectorAll('.admin-tab-content').forEach(tab => tab.classList.remove('active'));
+      document.getElementById(`admin-tab-${tabName}`).classList.add('active');
+      document.querySelectorAll('.dash-menu a').forEach(a => a.classList.remove('active'));
+      if(linkEl) linkEl.classList.add('active');
+    }
+
+    function calculateBookingTotal() {
+      const pkgId = document.getElementById('book-safari-id').value;
+      const adults = parseInt(document.getElementById('book-adults').value) || 0;
+      const kids = parseInt(document.getElementById('book-kids').value) || 0;
+
+      const pkg = packagesData.find(p => p.id == pkgId);
+      if(pkg) {
+        const grandTotal = (adults * pkg.adultPrice) + (kids * pkg.childPrice);
+        document.getElementById('book-calculated-total').innerText = `KES ${grandTotal.toLocaleString()}`;
+      }
+    }
+
+    function renderHomeDestinations(data = destinationsData) {
+      const grid = document.getElementById('home-destinations-grid');
+      const pageGrid = document.getElementById('destinations-grid');
+      const html = data.map(item => `
+        <div class="card">
+          <img src="${item.img}" alt="${item.title}">
+          <div class="card-body">
+            <div class="card-location">📍 ${item.location || 'Kenya'}</div>
+            <div class="card-title">${item.title}</div>
+            <div class="card-desc">${item.desc}</div>
+            <button class="btn btn-outline" style="margin-top:auto;" onclick="showPage('packages')">Explore Packages</button>
+          </div>
+        </div>
+      `).join('');
+
+      if(grid) grid.innerHTML = html;
+      if(pageGrid) pageGrid.innerHTML = html;
+    }
+
+    function renderHomePackages(data = packagesData) {
+      const grid = document.getElementById('home-packages-grid');
+      const pageGrid = document.getElementById('packages-grid');
+      const html = data.map(item => `
+        <div class="card">
+          <img src="${item.img}" alt="${item.title}">
+          <div class="card-body">
+            <div class="card-location">📍 ${item.location}</div>
+            <div class="card-title">${item.title}</div>
+            <div class="card-desc">${item.desc}</div>
+            
+            <div class="price-box">
+              <div class="price-grid">
+                <div class="price-item">
+                  <span>Adult Rate</span>
+                  <strong>KES ${item.adultPrice.toLocaleString()}</strong>
+                </div>
+                <div class="price-item">
+                  <span>Kids Rate</span>
+                  <strong>KES ${item.childPrice.toLocaleString()}</strong>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-green" style="width:100%; justify-content:center;" onclick="openModal('modal-booking', ${item.id})">Book Safari Now</button>
+          </div>
+        </div>
+      `).join('');
+
+      if(grid) grid.innerHTML = html;
+      if(pageGrid) pageGrid.innerHTML = html;
+    }
+
+    function renderHomeGallery(data = galleryItems) {
+      const grid = document.getElementById('home-gallery-grid');
+      const pageGrid = document.getElementById('gallery-grid');
+
+      let filtered = data;
+      if(currentGalleryCategoryFilter !== 'All') {
+        filtered = data.filter(item => item.category.toLowerCase() === currentGalleryCategoryFilter.toLowerCase());
+      }
+
+      const html = filtered.map(item => `
+        <div class="card">
+          <img src="${item.img}" alt="${item.title}">
+          <div class="card-body">
+            <span class="card-tag">${item.category}</span>
+            <div class="card-title">${item.title}</div>
+            <div class="card-desc">${item.desc}</div>
+            <div class="card-location" style="margin-top:auto;">📍 ${item.location}</div>
+          </div>
+        </div>
+      `).join('');
+
+      if(grid) grid.innerHTML = html;
+      if(pageGrid) pageGrid.innerHTML = html;
+    }
+
+    function filterGalleryCategory(cat, btnEl) {
+      currentGalleryCategoryFilter = cat;
+      document.querySelectorAll('.filter-pills .pill').forEach(p => p.classList.remove('active'));
+      if(btnEl) btnEl.classList.add('active');
+      filterHomeGallery();
+    }
+
+    function filterHomeDestinations() {
+      const q = document.getElementById('home-dest-search').value.toLowerCase();
+      const filtered = destinationsData.filter(d => d.title.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q));
+      renderHomeDestinations(filtered);
+    }
+
+    function filterHomePackages() {
+      const q = document.getElementById('home-pkg-search').value.toLowerCase();
+      const filtered = packagesData.filter(p => p.title.toLowerCase().includes(q) || p.location.toLowerCase().includes(q));
+      renderHomePackages(filtered);
+    }
+
+    function filterHomeGallery() {
+      const q = document.getElementById('home-gallery-search') ? document.getElementById('home-gallery-search').value.toLowerCase() : '';
+      const filtered = galleryItems.filter(g => g.title.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q) || g.location.toLowerCase().includes(q));
+      renderHomeGallery(filtered);
+    }
+
+    function filterDestinations() {
+      const q = document.getElementById('dest-search').value.toLowerCase();
+      const filtered = destinationsData.filter(d => d.title.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q));
+      renderHomeDestinations(filtered);
+    }
+
+    function filterPackages() {
+      const q = document.getElementById('pkg-search').value.toLowerCase();
+      const filtered = packagesData.filter(p => p.title.toLowerCase().includes(q) || p.location.toLowerCase().includes(q));
+      renderHomePackages(filtered);
+    }
+
+    // Admin & Booking Actions
+    function cancelAndRefundBooking(bookingId) {
+      const booking = userBookings.find(b => b.id === bookingId);
+      if(!booking) return;
+
+      if(confirm(`Cancel booking ${bookingId} for ${booking.name} and start refund process?`)) {
+        booking.status = 'Cancelled (Refund Started)';
+        renderBookingTables();
+
+        const refundNotice = `
+          <div class="email-container">
+            <div class="email-header">
+              <h3 style="color:#DC2626;">Cancellation & Refund Notice</h3>
+            </div>
+            <p>Dear <strong>${booking.name}</strong>,</p>
+            <p style="margin-top:10px;">Your safari booking status has been updated by Admin:</p>
+            <table class="email-table">
+              <tr><td><strong>Booking ID</strong></td><td>${booking.id}</td></tr>
+              <tr><td><strong>Safari</strong></td><td>${booking.safari}</td></tr>
+              <tr><td><strong>Refund Amount</strong></td><td><strong style="color:#DC2626;">${booking.total}</strong></td></tr>
+              <tr><td><strong>Status</strong></td><td><span class="badge badge-refunded">Refund Process Started</span></td></tr>
+            </table>
+            <p style="font-size:12px; color:#64748B;">The refund of ${booking.total} is currently being processed back to your payment account.</p>
+          </div>
+        `;
+        document.getElementById('email-modal-content').innerHTML = refundNotice;
+        openModal('modal-email-preview');
+      }
+    }
+
+    function updateBookingDropdown() {
+      const select = document.getElementById('book-safari-id');
+      if(!select) return;
+      select.innerHTML = packagesData.map(p => `
+        <option value="${p.id}">${p.title} (Adults KES ${p.adultPrice.toLocaleString()} | Kids KES ${p.childPrice.toLocaleString()})</option>
+      `).join('');
+      calculateBookingTotal();
+    }
+
+    function renderAdminPackagesTable() {
+      const tbody = document.getElementById('admin-packages-table');
+      if(!tbody) return;
+
+      tbody.innerHTML = packagesData.map(p => `
+        <tr>
+          <td><img src="${p.img}" alt="${p.title}" style="width:50px; height:40px; object-fit:cover; border-radius:4px;"></td>
+          <td><strong>${p.title}</strong></td>
+          <td><strong style="color:var(--primary-green);">KES ${p.adultPrice.toLocaleString()}</strong></td>
+          <td><strong style="color:var(--accent-gold);">KES ${p.childPrice.toLocaleString()}</strong></td>
+          <td>
+            <button class="btn btn-outline btn-sm" onclick="openPackageEditor(${p.id})">Edit</button>
+            <button class="btn btn-gold btn-sm" onclick="deletePackage(${p.id})">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openPackageEditor(id = null) {
+      if(id) {
+        const pkg = packagesData.find(p => p.id === id);
+        if(!pkg) return;
+        document.getElementById('pkg-modal-title').innerText = 'Edit Safari Package & Pricing';
+        document.getElementById('admin-pkg-id').value = pkg.id;
+        document.getElementById('admin-pkg-title').value = pkg.title;
+        document.getElementById('admin-pkg-location').value = pkg.location;
+        document.getElementById('admin-pkg-adult-price').value = pkg.adultPrice;
+        document.getElementById('admin-pkg-child-price').value = pkg.childPrice;
+        document.getElementById('admin-pkg-img').value = pkg.img;
+        document.getElementById('admin-pkg-desc').value = pkg.desc;
+
+        const previewImg = document.getElementById('pkg-preview-img');
+        previewImg.src = pkg.img;
+        previewImg.style.display = 'block';
+      } else {
+        document.getElementById('pkg-modal-title').innerText = 'Add New Safari Package';
+        document.getElementById('admin-pkg-id').value = '';
+        document.getElementById('admin-pkg-title').value = '';
+        document.getElementById('admin-pkg-location').value = '';
+        document.getElementById('admin-pkg-adult-price').value = '3500';
+        document.getElementById('admin-pkg-child-price').value = '2800';
+        document.getElementById('admin-pkg-img').value = '';
+        document.getElementById('admin-pkg-desc').value = '';
+        document.getElementById('pkg-preview-img').style.display = 'none';
+      }
+      openModal('modal-pkg-edit');
+    }
+
+    function previewUploadFile(event, hiddenInputId, previewImgId) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const imgDataUrl = e.target.result;
+          document.getElementById(hiddenInputId).value = imgDataUrl;
+          const imgElement = document.getElementById(previewImgId);
+          imgElement.src = imgDataUrl;
+          imgElement.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function handleSavePackage(e) {
+      e.preventDefault();
+      const id = document.getElementById('admin-pkg-id').value;
+      const title = document.getElementById('admin-pkg-title').value;
+      const location = document.getElementById('admin-pkg-location').value;
+      const adultPrice = parseInt(document.getElementById('admin-pkg-adult-price').value) || 0;
+      const childPrice = parseInt(document.getElementById('admin-pkg-child-price').value) || 0;
+      let img = document.getElementById('admin-pkg-img').value;
+      const desc = document.getElementById('admin-pkg-desc').value;
+
+      if (!img) img = 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80';
+
+      if(id) {
+        const index = packagesData.findIndex(p => p.id == id);
+        if(index !== -1) {
+          packagesData[index] = { id: parseInt(id), title, location, adultPrice, childPrice, img, desc };
+        }
+      } else {
+        const newId = packagesData.length ? Math.max(...packagesData.map(p => p.id)) + 1 : 1;
+        packagesData.push({ id: newId, title, location, adultPrice, childPrice, img, desc });
+      }
+
+      closeModal('modal-pkg-edit');
+      refreshAllViews();
+    }
+
+    function deletePackage(id) {
+      if(confirm('Delete this safari package?')) {
+        packagesData = packagesData.filter(p => p.id !== id);
+        refreshAllViews();
+      }
+    }
+
+    function renderAdminGalleryTable() {
+      const tbody = document.getElementById('admin-gallery-table');
+      if(!tbody) return;
+
+      tbody.innerHTML = galleryItems.map((g, idx) => `
+        <tr>
+          <td><img src="${g.img}" alt="${g.title}" style="width:50px; height:40px; object-fit:cover; border-radius:4px;"></td>
+          <td><strong>${g.title}</strong></td>
+          <td><span class="badge badge-pending">${g.category}</span></td>
+          <td>
+            <button class="btn btn-gold btn-sm" onclick="deleteGalleryItem(${idx})">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openGalleryEditor() {
+      document.getElementById('admin-gallery-index').value = '';
+      document.getElementById('admin-gallery-title').value = '';
+      document.getElementById('admin-gallery-category').value = 'Wildlife';
+      document.getElementById('admin-gallery-img').value = '';
+      document.getElementById('gallery-preview-img').style.display = 'none';
+      openModal('modal-gallery-edit');
+    }
+
+    function handleSaveGallery(e) {
+      e.preventDefault();
+      const title = document.getElementById('admin-gallery-title').value;
+      const category = document.getElementById('admin-gallery-category').value;
+      let img = document.getElementById('admin-gallery-img').value;
+
+      if(!img) img = 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80';
+
+      galleryItems.push({ id: galleryItems.length + 1, title, category, location: title, desc: title, img });
+      closeModal('modal-gallery-edit');
+      refreshAllViews();
+    }
+
+    function deleteGalleryItem(idx) {
+      if(confirm('Delete photo from gallery?')) {
+        galleryItems.splice(idx, 1);
+        refreshAllViews();
+      }
+    }
+
+    function renderBookingTables() {
+      const clientTbody = document.getElementById('client-bookings-table');
+      const adminTbody = document.getElementById('admin-bookings-table');
+
+      const clientHtml = userBookings.map(b => `
+        <tr>
+          <td><strong>${b.id}</strong></td>
+          <td>${b.safari}</td>
+          <td>${b.date}</td>
+          <td>${b.adults} Adults, ${b.kids} Kids</td>
+          <td><strong>${b.total}</strong></td>
+          <td>
+            <span class="badge ${b.status.includes('Cancelled') ? 'badge-refunded' : 'badge-confirmed'}">
+              ${b.status}
+            </span>
+          </td>
+          <td><button class="btn btn-outline btn-sm" onclick="viewEmail('${b.id}')">Receipt</button></td>
+        </tr>
+      `).join('');
+
+      const adminHtml = userBookings.map(b => `
+        <tr>
+          <td>${b.id}</td>
+          <td>${b.name}</td>
+          <td>${b.safari}</td>
+          <td>${b.date}</td>
+          <td>${b.adults} A / ${b.kids} K</td>
+          <td><strong>${b.total}</strong></td>
+          <td>
+            <span class="badge ${b.status.includes('Cancelled') ? 'badge-refunded' : 'badge-confirmed'}">
+              ${b.status}
+            </span>
+          </td>
+          <td>
+            ${b.status.includes('Cancelled') ? 
+              `<span style="font-size:12px; color:var(--text-muted);">Refund Started</span>` : 
+              `<button class="btn btn-danger btn-sm" onclick="cancelAndRefundBooking('${b.id}')">Cancel & Refund</button>`
+            }
+          </td>
+        </tr>
+      `).join('');
+
+      if(clientTbody) clientTbody.innerHTML = clientHtml;
+      if(adminTbody) adminTbody.innerHTML = adminHtml;
+    }
+
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      const pkgId = document.getElementById('book-safari-id').value;
+      const pkg = packagesData.find(p => p.id == pkgId);
+      const adults = parseInt(document.getElementById('book-adults').value) || 0;
+      const kids = parseInt(document.getElementById('book-kids').value) || 0;
+      const name = document.getElementById('book-name').value;
+      const date = document.getElementById('book-date').value;
+
+      const grandTotal = (adults * pkg.adultPrice) + (kids * pkg.childPrice);
+      const bookingId = 'STA-20260824-' + Math.floor(100 + Math.random() * 900);
+
+      const newBooking = {
+        id: bookingId,
+        name: name,
+        safari: pkg.title,
+        date: date,
+        adults: adults,
+        kids: kids,
+        total: `KES ${grandTotal.toLocaleString()}`,
+        status: 'Confirmed'
+      };
+
+      userBookings.unshift(newBooking);
+      closeModal('modal-booking');
+      renderBookingTables();
+      viewEmail(bookingId);
+    }
+
+    function viewEmail(bookingId) {
+      const b = userBookings.find(x => x.id === bookingId);
+      if(!b) return;
+
+      const content = `
+        <div class="email-container">
+          <div class="email-header">
+            <h3>Summit Trails and Adventure Tours</h3>
+            <div style="font-weight:bold; color:var(--primary-green);">Booking Receipt</div>
+          </div>
+          <p>Dear ${b.name},</p>
+          <p style="margin-top:10px;">Thank you for booking with Summit Trails. Breakdown details:</p>
+          <table class="email-table">
+            <tr><td><strong>Booking ID</strong></td><td>${b.id}</td></tr>
+            <tr><td><strong>Safari Package</strong></td><td>${b.safari}</td></tr>
+            <tr><td><strong>Travel Date</strong></td><td>${b.date}</td></tr>
+            <tr><td><strong>Selected Travellers</strong></td><td>${b.adults} Adult(s), ${b.kids} Child(ren)</td></tr>
+            <tr><td><strong>Total Amount</strong></td><td><strong style="color:var(--primary-green);">${b.total}</strong></td></tr>
+            <tr><td><strong>Status</strong></td><td><strong>${b.status}</strong></td></tr>
+          </table>
+        </div>
+      `;
+      document.getElementById('email-modal-content').innerHTML = content;
+      openModal('modal-email-preview');
+    }
+
+    function refreshAllViews() {
+      renderHomeDestinations();
+      renderHomePackages();
+      renderHomeGallery();
+      renderAdminPackagesTable();
+      renderAdminGalleryTable();
+      renderBookingTables();
+      updateBookingDropdown();
+    }
+
+    window.onload = () => {
+      refreshAllViews();
+    };
+  </script>
+</body>
+</html>
